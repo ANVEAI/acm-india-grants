@@ -535,12 +535,13 @@
                                 <div class="col-md-6 mb-3">
                                     <label for="approvedSupportAmount" class="form-label fw-bold">Approved Support Amount (₹)</label>
                                     <input id="approvedSupportAmount" type="number" name="approved_support_amount"
-                                           class="form-control" min="0.01" max="{{ application.travel_budget }}" step="0.01"
+                                           class="form-control" min="0.01" max="{{ approval_max|default:application.travel_budget }}" step="0.01"
                                            value="{% if application.decision_status == 'Approved' %}{% if application.approved_support_amount %}{{ application.approved_support_amount }}{% elif approved_amount %}{{ approved_amount }}{% endif %}{% endif %}"
                                            placeholder="Enter approved amount"
                                            {% if application.decision_status != 'Approved' %}disabled{% endif %}>
                                     <small id="approvedSupportAmountHelp" class="text-muted">
                                         Requested by student: {% if application.travel_budget %}₹{{ application.travel_budget }}{% else %}not given in rupees{% endif %}. Approved amount cannot exceed requested amount.
+                                        {% if program == 'RFG' %}RFG{% else %}Travel Grant{% endif %} approvals also cannot exceed ₹{{ approval_cap }}.
                                     </small>
                                 </div>
                                 <div class="col-12 mb-3">
@@ -892,18 +893,19 @@
                             </h5>
                         </div>
                         <div class="card-body">
+                            {% if approval_max %}
                             <form method="POST" action="{% url 'submit_final_approval' application.id %}">
                                 {% csrf_token %}
 
                                 <div class="mb-3">
                                     <label class="fw-bold">Approved Amount (₹) <span class="text-danger">*</span></label>
                                     <input type="number" name="amount" class="form-control"
-                                           min="0.01" max="{{ application.travel_budget }}" step="0.01" required
-                                           placeholder="{% if application.travel_budget %}Enter approved amount (up to ₹{{ application.travel_budget }}){% else %}Requested amount not given in rupees{% endif %}">
+                                           min="0.01" max="{{ approval_max }}" step="0.01" required
+                                           placeholder="Enter approved amount (up to ₹{{ approval_max }})">
                                     <small class="text-muted">
-                                        Requested by student: <strong>{% if application.travel_budget %}₹{{ application.travel_budget }}{% else %}not given in rupees{% endif %}</strong>.
+                                        Requested by student: <strong>₹{{ application.travel_budget }}</strong>.
                                         Approved amount cannot exceed requested amount.
-                                        {% if program == 'RFG' %}RFG approvals also cannot exceed ₹{{ rfg_cap }}.{% endif %}
+                                        {% if program == 'RFG' %}RFG{% else %}Travel Grant{% endif %} approvals also cannot exceed ₹{{ approval_cap }}.
                                     </small>
                                 </div>
 
@@ -916,6 +918,11 @@
                                     FINAL APPROVAL
                                 </button>
                             </form>
+                            {% else %}
+                            <p class="text-muted mb-0">
+                                This application has no requested amount in rupees, so it cannot be approved until a rupee figure is added to it.
+                            </p>
+                            {% endif %}
                         </div>
                     </div>
                     {% else %}

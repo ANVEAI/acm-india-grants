@@ -75,6 +75,18 @@ def _localise_row(row_dict, *keys):
     return row_dict
 
 
+# Most the Chairman may approve for one Travel Grant application. The RFG
+# equivalent is rfg.RFG_APPROVAL_CAP.
+TRAVEL_APPROVAL_CAP = Decimal("100000")
+
+
+def _approval_cap(program):
+    """Programme cap on a single approval, as enforced when approving."""
+    if program == permissions.PROGRAM_RFG:
+        return Decimal(str(rfg.RFG_APPROVAL_CAP))
+    return TRAVEL_APPROVAL_CAP
+
+
 # ============================================
 # NOTIFICATION PERMISSIONS
 # ============================================
@@ -894,6 +906,17 @@ def application_details(request, app_id):
             for rev in reviewer_evaluations:
                 rev["decision_status"] = "Not Selected By Chairman"
 
+    # The most the Chairman can approve: the requested amount, capped per
+    # programme, the same limits the approval views enforce. The approval forms
+    # use it as their maximum so a wrong figure is stopped before it is sent.
+    # None when there is no requested amount in rupees: such an application
+    # cannot be approved until a rupee figure is set.
+    approval_cap = _approval_cap(program)
+    requested_amount = Decimal(str(application.get("travel_budget") or 0))
+    approval_max = None
+    if requested_amount > 0:
+        approval_max = f"{min(requested_amount, approval_cap):.2f}"
+
     return render(request, "details.html", {
         "application": application,
         "reviews": reviews,
@@ -908,6 +931,8 @@ def application_details(request, app_id):
         "program_label": permissions.PROGRAM_LABELS.get(program, program),
         "rfg_detail": rfg_detail,
         "rfg_cap": rfg.RFG_APPROVAL_CAP,
+        "approval_cap": approval_cap,
+        "approval_max": approval_max,
         "is_observer": permissions.is_observer(request, program),
         "can_review": permissions.can_review(request, program),
         "can_edit_budget": can_edit_budget,
@@ -1065,7 +1090,7 @@ def update_budget_details(request, app_id):
                     )
                     return redirect("application_details", app_id=app_id)
 
-                if program == permissions.PROGRAM_TRAVEL and approved_support_amount > Decimal("100000"):
+                if program == permissions.PROGRAM_TRAVEL and approved_support_amount > TRAVEL_APPROVAL_CAP:
                     messages.error(request, "Travel Grant approvals cannot exceed Rs. 1,00,000.")
                     return redirect("application_details", app_id=app_id)
 
@@ -1450,7 +1475,7 @@ def submit_final_approval(request, app_id):
                 return redirect('application_details', app_id=app_id)
 
             if (program == permissions.PROGRAM_TRAVEL
-                    and amount_value > Decimal("100000")):
+                    and amount_value > TRAVEL_APPROVAL_CAP):
                 messages.error(
                     request,
                     "Travel Grant approvals cannot exceed Rs. 1,00,000.")

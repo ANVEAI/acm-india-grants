@@ -126,6 +126,13 @@ TEMPLATES = [
     },
 ]
 
+# base_layout.html shows each message as a Bootstrap "alert-<tag>". Django tags
+# errors "error", which Bootstrap has no style for, so errors showed as plain
+# grey text and were easy to miss. "danger" is Bootstrap's red alert.
+from django.contrib.messages import constants as message_constants  # noqa: E402
+
+MESSAGE_TAGS = {message_constants.ERROR: 'danger'}
+
 WSGI_APPLICATION = 'studentTravelGrant_main.wsgi.application'
 
 
