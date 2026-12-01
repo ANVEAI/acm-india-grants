@@ -9,47 +9,58 @@
 <div class="container-fluid py-4">
     <div class="row">
         <div class="col-12">
-            <!-- Tracking Code -->
-<!-- Tracking Code + Status -->
-<div class="card shadow-sm border-0 mb-4">
-    <div class="card-body d-flex justify-content-between align-items-center flex-wrap">
 
-        <!-- Tracking Code -->
-        <div>
-            <span class="text-muted small fw-bold">Tracking Code:</span>
-            <span class="badge bg-info fs-6">
-                {{ application.tracking_code|default:"N/A" }}
-            </span>
-        </div>
+<!-- Application summary. Stays visible on every page of the details view so the
+     reader always knows whose application they are on and where it stands. -->
+<div class="card shadow-sm border-0 mb-4 ad-summary">
+    <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
 
-        <!-- Programme -->
-        <div>
-            <span class="text-muted small fw-bold me-2">Type:</span>
-            <span class="badge fs-6 px-3 py-2 {% if program == 'RFG' %}bg-dark{% else %}bg-primary{% endif %}">
-                {{ program_label|default:"Travel Support" }}
-            </span>
-            {% if rfg_detail.scheme_label %}
-            <span class="badge fs-6 px-3 py-2 bg-secondary">{{ rfg_detail.scheme_label }}</span>
+        <!-- Applicant -->
+        <div class="ad-summary__who">
+            <h1 class="ad-summary__name mb-0">{{ application.applicant_name|default:"—" }}</h1>
+            {% if application.institution_name %}
+            <span class="ad-summary__inst">{{ application.institution_name }}</span>
             {% endif %}
         </div>
 
-        <!-- Status -->
-        <div>
-            <span class="text-muted small fw-bold me-2">Status:</span>
-            <span class="badge fs-6 px-3 py-2
-                {% if application.status == 'SUBMITTED' or application.status == 'Drafted' %}bg-secondary
-                {% elif application.status == 'Under Review' or application.status == 'Pending' %}bg-warning text-dark
-                {% elif application.status == 'Accepted' or application.status == 'Approved' %}bg-success
-                {% elif application.status == 'Rejected' or application.status == 'Not Selected' %}bg-danger
-                {% else %}bg-info{% endif %}">
-                {% if application.status_display %}
-                    {{ application.status_display }}
-                {% elif application.status == 'SUBMITTED' %}Drafted
-                {% elif application.status == 'Under Review' %}Pending
-                {% elif application.status == 'Accepted' %}Approved
-                {% elif application.status == 'Rejected' %}Not Selected
-                {% else %}{{ application.status }}{% endif %}
-            </span>
+        <div class="d-flex align-items-center flex-wrap gap-3 gap-lg-4">
+            <!-- Tracking Code -->
+            <div>
+                <span class="text-muted small fw-bold">Tracking Code:</span>
+                <span class="badge bg-info fs-6">
+                    {{ application.tracking_code|default:"N/A" }}
+                </span>
+            </div>
+
+            <!-- Programme -->
+            <div>
+                <span class="text-muted small fw-bold me-2">Type:</span>
+                <span class="badge fs-6 px-3 py-2 {% if program == 'RFG' %}bg-dark{% else %}bg-primary{% endif %}">
+                    {{ program_label|default:"Travel Support" }}
+                </span>
+                {% if rfg_detail.scheme_label %}
+                <span class="badge fs-6 px-3 py-2 bg-secondary">{{ rfg_detail.scheme_label }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Status -->
+            <div>
+                <span class="text-muted small fw-bold me-2">Status:</span>
+                <span class="badge fs-6 px-3 py-2
+                    {% if application.status == 'SUBMITTED' or application.status == 'Drafted' %}bg-secondary
+                    {% elif application.status == 'Under Review' or application.status == 'Pending' %}bg-warning text-dark
+                    {% elif application.status == 'Accepted' or application.status == 'Approved' %}bg-success
+                    {% elif application.status == 'Rejected' or application.status == 'Not Selected' %}bg-danger
+                    {% else %}bg-info{% endif %}">
+                    {% if application.status_display %}
+                        {{ application.status_display }}
+                    {% elif application.status == 'SUBMITTED' %}Drafted
+                    {% elif application.status == 'Under Review' %}Pending
+                    {% elif application.status == 'Accepted' %}Approved
+                    {% elif application.status == 'Rejected' %}Not Selected
+                    {% else %}{{ application.status }}{% endif %}
+                </span>
+            </div>
         </div>
 
     </div>
@@ -118,113 +129,117 @@
     {% endif %}
 {% endif %}
 
-            <!-- Applicant Information -->
-            <div class="card shadow-sm border-0 mb-4">
-                <div class="card-header py-3"
-                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff;">
-                    <h5 class="mb-0 fw-bold">
-                        <i class="feather-user me-2" style="color: #ffffff;"></i>Applicant Information
-                    </h5>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Name</label>
-                            <p class="fw-500 text-dark">{{ application.applicant_name }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Email</label>
-                            <p class="fw-500 text-dark"><a href="mailto:{{ application.email }}">{{ application.email }}</a></p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Institution</label>
-                            <p class="fw-500 text-dark">{{ application.institution_name }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Mobile Phone</label>
-                            <p class="fw-500 text-dark">{{ application.mobile_phone }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Postal Address</label>
-                            <p class="fw-500 text-dark">{{ application.postal_address }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Supervisor Name</label>
-                            <p class="fw-500 text-dark">{{ application.supervisor_name }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<!-- ================= APPLICATION PAGES =================
+     The details are split into four pages, ordered by what a reviewer needs
+     first: what is being funded, how much is asked, the review itself, and
+     finally contact details. Without JavaScript every page is shown in order,
+     so nothing is ever hidden. -->
+<div class="ad-details" id="adDetails" data-app-key="{{ application.id }}">
+<script>document.getElementById('adDetails').classList.add('js-steps');</script>
 
-            {% if program != 'RFG' %}
-            <!-- Education Details -->
+<nav class="card shadow-sm border-0 mb-4 ad-stepper" aria-label="Application pages">
+    <div class="card-body">
+        <ol class="ad-stepper__list" role="tablist">
+            <li role="presentation">
+                <button type="button" class="ad-stepper__btn is-active" id="tab-overview" role="tab"
+                        aria-controls="step-overview" aria-selected="true">
+                    <span class="ad-stepper__num" aria-hidden="true">1</span>
+                    <span class="ad-stepper__text">
+                        <span class="ad-stepper__label">Overview</span>
+                        <span class="ad-stepper__hint">{% if program == 'RFG' %}Applicant &amp; grant details{% else %}Applicant, conference &amp; paper{% endif %}</span>
+                    </span>
+                </button>
+            </li>
+            <li role="presentation">
+                <button type="button" class="ad-stepper__btn" id="tab-budget" role="tab"
+                        aria-controls="step-budget" aria-selected="false" tabindex="-1">
+                    <span class="ad-stepper__num" aria-hidden="true">2</span>
+                    <span class="ad-stepper__text">
+                        <span class="ad-stepper__label">Budget</span>
+                        <span class="ad-stepper__hint">Amount &amp; justification</span>
+                    </span>
+                </button>
+            </li>
+            <li role="presentation">
+                <button type="button" class="ad-stepper__btn" id="tab-review" role="tab"
+                        aria-controls="step-review" aria-selected="false" tabindex="-1">
+                    <span class="ad-stepper__num" aria-hidden="true">3</span>
+                    <span class="ad-stepper__text">
+                        <span class="ad-stepper__label">Review</span>
+                        <span class="ad-stepper__hint">{% if not is_student and user_role %}Recommendations &amp; decision{% else %}Committee reviews{% endif %}</span>
+                    </span>
+                </button>
+            </li>
+            <li role="presentation">
+                <button type="button" class="ad-stepper__btn" id="tab-contact" role="tab"
+                        aria-controls="step-contact" aria-selected="false" tabindex="-1">
+                    <span class="ad-stepper__num" aria-hidden="true">4</span>
+                    <span class="ad-stepper__text">
+                        <span class="ad-stepper__label">Contact</span>
+                        <span class="ad-stepper__hint">{% if program == 'RFG' %}Applicant &amp; faculty{% else %}Applicant &amp; supervisor{% endif %}</span>
+                    </span>
+                </button>
+            </li>
+        </ol>
+    </div>
+</nav>
+
+<!-- ======================= PAGE 1: OVERVIEW ======================= -->
+<section class="ad-step is-active" id="step-overview" data-step="overview"
+         role="tabpanel" aria-labelledby="tab-overview" tabindex="-1">
+
+            <!-- Applicant (and, for Travel, education) -->
             <div class="card shadow-sm border-0 mb-4">
                 <div class="card-header py-3"
                      style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff;">
                     <h5 class="mb-0 fw-bold">
-                        <i class="feather-book me-2" style="color: #ffffff;"></i>Education Details
+                        <i class="feather-user me-2" style="color: #ffffff;"></i>{% if program == 'RFG' %}Applicant{% else %}Applicant &amp; Education{% endif %}
                     </h5>
                 </div>
                 <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
+                    <div class="ad-flow ad-flow--3">
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Name</label>
+                            <p class="fw-500 text-dark">{{ application.applicant_name|default:"—" }}</p>
+                        </div>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Institution</label>
+                            <p class="fw-500 text-dark">{{ application.institution_name|default:"—" }}</p>
+                        </div>
+                        {% if program != 'RFG' %}
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Degree Type</label>
-                            <p class="fw-500 text-dark">{{ application.current_degree_type }}</p>
+                            <p class="fw-500 text-dark">{{ application.current_degree_type|default:"—" }}</p>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Degree Program</label>
-                            <p class="fw-500 text-dark">{{ application.current_degree_program }}</p>
+                            <p class="fw-500 text-dark">{{ application.current_degree_program|default:"—" }}</p>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Enrolment Type</label>
                             <p class="fw-500 text-dark">{{ application.enrolment_type|default:"—" }}</p>
                         </div>
+                        {% else %}
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Affiliation Status</label>
+                            <p class="fw-500 text-dark">{{ rfg_detail.affiliation_status|default:"—" }}</p>
+                        </div>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Department(s)</label>
+                            <p class="fw-500 text-dark">{{ rfg_detail.departments|default:"—" }}</p>
+                        </div>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Student Type</label>
+                            <p class="fw-500 text-dark">{{ rfg_detail.student_type|default:"—" }}</p>
+                        </div>
+                        {% endif %}
                     </div>
                 </div>
             </div>
-
-            <!-- Supervisor Details -->
-            <div class="card shadow-sm border-0 mb-4">
-                <div class="card-header py-3"
-                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff;">
-                    <h5 class="mb-0 fw-bold">
-                        <i class="feather-users me-2" style="color: #ffffff;"></i>Supervisor's Contact Details
-                    </h5>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Name</label>
-                            <p class="fw-500 text-dark">{{ application.supervisor_name|default:"—" }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Email</label>
-                            <p class="fw-500 text-dark">
-                                {% if application.faculty_email %}
-                                <a href="mailto:{{ application.faculty_email }}">{{ application.faculty_email }}</a>
-                                {% else %}—{% endif %}
-                            </p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Phone</label>
-                            <p class="fw-500 text-dark">{{ application.faculty_phone|default:"—" }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Designation</label>
-                            <p class="fw-500 text-dark">{{ application.faculty_designation|default:"—" }}</p>
-                        </div>
-                        <div class="col-12 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Address</label>
-                            <p class="fw-500 text-dark">{{ application.faculty_address|default:"—" }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {% endif %}{# /Travel-only panels #}
 
             {% if program == 'RFG' %}
-            <!-- RFG Details -->
+            <!-- RFG Details: what the grant is for. Funding amounts are on the
+                 Budget page and contact addresses on the Contact page. -->
             <div class="card shadow-sm border-0 mb-4">
                 <div class="card-header py-3"
                      style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff;">
@@ -233,102 +248,56 @@
                     </h5>
                 </div>
                 <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
+                    <div class="ad-flow ad-flow--3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Scheme</label>
-                            <p class="fw-500 text-dark">{{ rfg_detail.scheme_label|default:"-" }}</p>
+                            <p class="fw-500 text-dark">{{ rfg_detail.scheme_label|default:"—" }}</p>
                         </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Affiliation Status</label>
-                            <p class="fw-500 text-dark">{{ rfg_detail.affiliation_status|default:"-" }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Department(s)</label>
-                            <p class="fw-500 text-dark">{{ rfg_detail.departments|default:"-" }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Student Type</label>
-                            <p class="fw-500 text-dark">{{ rfg_detail.student_type|default:"-" }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Preferred Email</label>
-                            <p class="fw-500 text-dark">{{ rfg_detail.correspondence_email|default:"-" }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Faculty Contact</label>
-                            <p class="fw-500 text-dark">
-                                {{ rfg_detail.faculty_contact_name|default:"-" }}
-                                {% if rfg_detail.faculty_contact_email %}
-                                &middot; {{ rfg_detail.faculty_contact_email }}
-                                {% endif %}
-                            </p>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Availed RFG Before?</label>
-                            <p class="fw-500 text-dark">
-                                {% if rfg_detail.previous_rfg %}
-                                <span class="badge bg-warning text-dark">Yes</span>
-                                {{ rfg_detail.previous_rfg_details }}
-                                {% else %}<span class="badge bg-secondary">No</span>{% endif %}
-                            </p>
-                        </div>
-
                         {% if rfg_detail.scheme == 'INVITATION' %}
-                        <div class="col-12"><hr></div>
-                        <div class="col-md-6 mb-3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Primary Organizer</label>
                             <p class="fw-500 text-dark">
-                                {{ rfg_detail.organizer_name|default:"-" }}
-                                {% if rfg_detail.organizer_affiliation %}({{ rfg_detail.organizer_affiliation }}){% endif %}
+                                {% if rfg_detail.organizer_name %}
+                                {{ rfg_detail.organizer_name }}{% if rfg_detail.organizer_affiliation %} ({{ rfg_detail.organizer_affiliation }}){% endif %}
+                                {% elif rfg_detail.organizer_affiliation %}
+                                {{ rfg_detail.organizer_affiliation }}
+                                {% else %}—{% endif %}
                             </p>
                         </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Organizer Email</label>
-                            <p class="fw-500 text-dark">{{ rfg_detail.organizer_email|default:"-" }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Grant Heads</label>
-                            <p class="fw-500 text-dark">{{ rfg_detail.grant_heads|default:"-" }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Event Website</label>
-                            <p class="fw-500 text-dark text-break">{{ rfg_detail.event_url|default:"-" }}</p>
-                        </div>
-                        <div class="col-12 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Amount Breakup</label>
-                            <p class="fw-500 text-dark">{{ rfg_detail.amount_breakdown|default:"-" }}</p>
+                            <p class="fw-500 text-dark text-break">{{ rfg_detail.event_url|default:"—" }}</p>
                         </div>
                         {% else %}
-                        <div class="col-12"><hr></div>
-                        <div class="col-12 mb-3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Authors</label>
-                            <p class="fw-500 text-dark">{{ rfg_detail.paper_authors|default:"-" }}</p>
+                            <p class="fw-500 text-dark">{{ rfg_detail.paper_authors|default:"—" }}</p>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Publication Venue URL</label>
-                            <p class="fw-500 text-dark text-break">{{ rfg_detail.publication_venue_url|default:"-" }}</p>
+                            <p class="fw-500 text-dark text-break">{{ rfg_detail.publication_venue_url|default:"—" }}</p>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Accepted Paper URL</label>
-                            <p class="fw-500 text-dark text-break">{{ rfg_detail.paper_pdf_url|default:"-" }}</p>
+                            <p class="fw-500 text-dark text-break">{{ rfg_detail.paper_pdf_url|default:"—" }}</p>
                         </div>
                         {% endif %}
-
-                        <div class="col-12">
-                            <div class="d-flex gap-2 flex-wrap">
-                                {% if rfg_detail.charges_doc_path %}
-                                <a href="{{ rfg_detail.charges_doc_path|file_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
-                                    <i class="feather-download me-2"></i>Charges Document
-                                </a>
-                                {% endif %}
-                                {% if rfg_detail.invitation_letter_path %}
-                                <a href="{{ rfg_detail.invitation_letter_path|file_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
-                                    <i class="feather-download me-2"></i>Invitation Letter
-                                </a>
-                                {% endif %}
-                            </div>
-                        </div>
                     </div>
+
+                    {% if rfg_detail.charges_doc_path or rfg_detail.invitation_letter_path %}
+                    <div class="d-flex gap-2 flex-wrap ad-after">
+                        {% if rfg_detail.charges_doc_path %}
+                        <a href="{{ rfg_detail.charges_doc_path|file_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+                            <i class="feather-download me-2"></i>Charges Document
+                        </a>
+                        {% endif %}
+                        {% if rfg_detail.invitation_letter_path %}
+                        <a href="{{ rfg_detail.invitation_letter_path|file_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+                            <i class="feather-download me-2"></i>Invitation Letter
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
                 </div>
             </div>
             {% endif %}
@@ -342,24 +311,16 @@
                     </h5>
                 </div>
                 <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
+                    <div class="ad-flow ad-flow--3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Conference Name</label>
-                            <p class="fw-500 text-dark">{{ application.conference_name }}</p>
+                            <p class="fw-500 text-dark">{{ application.conference_name|default:"—" }}</p>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Venue</label>
-                            <p class="fw-500 text-dark">{{ application.conference_venue }}</p>
+                            <p class="fw-500 text-dark">{{ application.conference_venue|default:"—" }}</p>
                         </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Start Date</label>
-                            <p class="fw-500 text-dark">{{ application.conference_start_date }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">End Date</label>
-                            <p class="fw-500 text-dark">{{ application.conference_end_date }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Website</label>
                             <p class="fw-500 text-dark text-break">
                                 {% if application.conference_website %}
@@ -369,11 +330,19 @@
                                 {% else %}—{% endif %}
                             </p>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Start Date</label>
+                            <p class="fw-500 text-dark">{{ application.conference_start_date|default:"—" }}</p>
+                        </div>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">End Date</label>
+                            <p class="fw-500 text-dark">{{ application.conference_end_date|default:"—" }}</p>
+                        </div>
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Paper Submission Deadline (Final)</label>
                             <p class="fw-500 text-dark">{{ application.paper_submission_deadline|default:"—" }}</p>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Acceptance Notification Received</label>
                             <p class="fw-500 text-dark">{{ application.acceptance_notification_date|default:"—" }}</p>
                         </div>
@@ -390,10 +359,12 @@
                     </h5>
                 </div>
                 <div class="card-body">
-                    <div class="row">
+                    <!-- The title gets two of the three columns, so Type of Paper
+                         lines up with the third column of the cards above. -->
+                    <div class="row ad-fields">
                         <div class="col-md-8 mb-3">
                             <label class="text-muted small fw-bold d-block mb-1">Paper Title</label>
-                            <p class="fw-500 text-dark">{{ application.paper_title }}</p>
+                            <p class="fw-500 text-dark">{{ application.paper_title|default:"—" }}</p>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="text-muted small fw-bold d-block mb-1">Type of Paper</label>
@@ -401,11 +372,53 @@
                         </div>
                         <div class="col-12 mb-3">
                             <label class="text-muted small fw-bold d-block mb-1">Paper Details / Abstract</label>
-                            <p class="fw-500 text-dark" style="line-height: 1.6;">{{ application.paper_details }}</p>
+                            <p class="fw-500 text-dark" style="line-height: 1.6;">{{ application.paper_details|default:"—" }}</p>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Documents -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header py-3"
+                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff;">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="feather-paperclip me-2" style="color: #ffffff;"></i>Documents
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex gap-2 flex-wrap">
+                        {% if application.paper_file_path %}
+                        <a href="{{ application.paper_file_path|file_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="feather-download me-2"></i>Download Paper
+                        </a>
+                        {% else %}
+                        <span class="text-muted">No paper file uploaded</span>
+                        {% endif %}
+                        {% if application.acceptance_letter_path %}
+                        <a href="{{ application.acceptance_letter_path|file_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-success">
+                            <i class="feather-download me-2"></i>Download Acceptance Letter
+                        </a>
+                        {% else %}
+                        <span class="text-muted">No acceptance letter uploaded</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+    <div class="ad-step__footer">
+        <span class="ad-step__spacer" aria-hidden="true"></span>
+        <span class="ad-step__count">Page 1 of 4</span>
+        <button type="button" class="btn btn-primary" data-step-go="next">
+            <span>Next<span class="ad-step__dest">: Budget</span></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+</section>
+
+<!-- ======================= PAGE 2: BUDGET ======================= -->
+<section class="ad-step" id="step-budget" data-step="budget"
+         role="tabpanel" aria-labelledby="tab-budget" tabindex="-1">
 
             <!-- Budget Information -->
             <div class="card shadow-sm border-0 mb-4">
@@ -423,34 +436,42 @@
                     {% endif %}
                 </div>
                 <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
+                    <!-- What the student asked for and their grant history, then
+                         the committee's decision. -->
+                    <div class="ad-flow ad-flow--2 ad-flow--level">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Travel Budget</label>
                             <p class="fw-500 text-dark fs-5">{% if application.travel_budget %}₹{{ application.travel_budget }}{% else %}<span class="text-muted fs-6">Not given in rupees</span>{% endif %}</p>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Registration Fee</label>
-                            <p class="fw-500 text-dark fs-5">₹{{ application.registration_fee }}</p>
+                            <p class="fw-500 text-dark fs-5">{% if application.registration_fee is not None %}₹{{ application.registration_fee }}{% else %}—{% endif %}</p>
                         </div>
-                        <div class="col-12 mb-3">
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Budget Justification</label>
-                            <p class="fw-500 text-dark" style="line-height: 1.6;">{{ application.budget_justification }}</p>
+                            <p class="fw-500 text-dark" style="line-height: 1.6;">{{ application.budget_justification|default:"—" }}</p>
                         </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Decision Status</label>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Availed an IARCS-ACMI Grant Before?</label>
                             <p class="fw-500 text-dark">
-                                {% if application.decision_status == 'Approved' %}
-                                <span class="badge bg-success">Approved</span>
-                                {% elif application.decision_status == 'Rejected' or application.decision_status == 'Not Selected' %}
-                                <span class="badge bg-danger">Not Selected</span>
-                                {% elif application.decision_status == 'Pending' or application.decision_status == 'Under Review' %}
-                                <span class="badge bg-warning text-dark">Pending</span>
+                                {% if application.previous_grant %}
+                                <span class="badge bg-warning text-dark">Yes</span>
                                 {% else %}
-                                <span class="badge bg-secondary">Drafted</span>
+                                <span class="badge bg-secondary">No</span>
                                 {% endif %}
                             </p>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        {% if application.previous_grant %}
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Previous Conference</label>
+                            <p class="fw-500 text-dark">{{ application.previous_conference_name|default:"—" }}</p>
+                        </div>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Previous Conference Dates</label>
+                            <p class="fw-500 text-dark">{{ application.previous_conference_dates|default:"—" }}</p>
+                        </div>
+                        {% endif %}
+                        <div class="ad-field">
                             <label class="text-muted small fw-bold d-block mb-1">Approved Support Amount</label>
                             <p class="fw-500 text-dark fs-5">
                                 {% if application.decision_status == 'Approved' and application.approved_support_amount %}
@@ -464,30 +485,24 @@
                                 {% endif %}
                             </p>
                         </div>
-                        {% if not is_student and user_role %}
-                        <div class="col-12 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Committee Evaluation Notes</label>
-                            <p class="fw-500 text-dark" style="line-height: 1.6;">{{ application.committee_evaluation_notes|default:"—" }}</p>
-                        </div>
-                        {% endif %}
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Availed an IARCS-ACMI Grant Before?</label>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Decision Status</label>
                             <p class="fw-500 text-dark">
-                                {% if application.previous_grant %}
-                                <span class="badge bg-warning text-dark">Yes</span>
+                                {% if application.decision_status == 'Approved' %}
+                                <span class="badge bg-success">Approved</span>
+                                {% elif application.decision_status == 'Rejected' or application.decision_status == 'Not Selected' %}
+                                <span class="badge bg-danger">Not Selected</span>
+                                {% elif application.decision_status == 'Pending' or application.decision_status == 'Under Review' %}
+                                <span class="badge bg-warning text-dark">Pending</span>
                                 {% else %}
-                                <span class="badge bg-secondary">No</span>
+                                <span class="badge bg-secondary">Drafted</span>
                                 {% endif %}
                             </p>
                         </div>
-                        {% if application.previous_grant %}
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Previous Conference</label>
-                            <p class="fw-500 text-dark">{{ application.previous_conference_name|default:"—" }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="text-muted small fw-bold d-block mb-1">Previous Conference Dates</label>
-                            <p class="fw-500 text-dark">{{ application.previous_conference_dates|default:"—" }}</p>
+                        {% if not is_student and user_role %}
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Committee Evaluation Notes</label>
+                            <p class="fw-500 text-dark" style="line-height: 1.6;">{{ application.committee_evaluation_notes|default:"—" }}</p>
                         </div>
                         {% endif %}
                     </div>
@@ -549,6 +564,58 @@
                     {% endif %}
                 </div>
             </div>
+
+            {% if program == 'RFG' %}
+            <!-- RFG funding details that used to sit in the RFG panel -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header py-3"
+                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff;">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="feather-award me-2" style="color: #ffffff;"></i>RFG Funding Details
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="ad-flow ad-flow--2">
+                        {% if rfg_detail.scheme == 'INVITATION' %}
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Grant Heads</label>
+                            <p class="fw-500 text-dark">{{ rfg_detail.grant_heads|default:"—" }}</p>
+                        </div>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Amount Breakup</label>
+                            <p class="fw-500 text-dark">{{ rfg_detail.amount_breakdown|default:"—" }}</p>
+                        </div>
+                        {% endif %}
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Availed RFG Before?</label>
+                            <p class="fw-500 text-dark">
+                                {% if rfg_detail.previous_rfg %}
+                                <span class="badge bg-warning text-dark">Yes</span>
+                                {{ rfg_detail.previous_rfg_details|default:"" }}
+                                {% else %}<span class="badge bg-secondary">No</span>{% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+    <div class="ad-step__footer">
+        <button type="button" class="btn ad-btn-prev" data-step-go="prev">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>Previous<span class="ad-step__dest">: Overview</span></span>
+        </button>
+        <span class="ad-step__count">Page 2 of 4</span>
+        <button type="button" class="btn btn-primary" data-step-go="next">
+            <span>Next<span class="ad-step__dest">: Review</span></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+</section>
+
+<!-- ======================= PAGE 3: REVIEW ======================= -->
+<section class="ad-step" id="step-review" data-step="review"
+         role="tabpanel" aria-labelledby="tab-review" tabindex="-1">
 
             {% if not is_student and user_role %}
             <!-- ================= REVIEWER RECOMMENDATIONS & EVALUATION NOTES ================= -->
@@ -713,36 +780,6 @@
             </div>
             {% endif %}
 
-            <!-- Documents -->
-            <div class="card shadow-sm border-0 mb-4">
-                <div class="card-header py-3"
-                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff;">
-                    <h5 class="mb-0 fw-bold">
-                        <i class="feather-paperclip me-2" style="color: #ffffff;"></i>Documents
-                    </h5>
-                </div>
-                <div class="card-body">
-                    <div class="d-flex gap-2 flex-wrap">
-                        {% if application.paper_file_path %}
-                        <a href="{{ application.paper_file_path|file_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                            <i class="feather-download me-2"></i>Download Paper
-                        </a>
-                        {% else %}
-                        <span class="text-muted">No paper file uploaded</span>
-                        {% endif %}
-                        {% if application.acceptance_letter_path %}
-                        <a href="{{ application.acceptance_letter_path|file_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-success">
-                            <i class="feather-download me-2"></i>Download Acceptance Letter
-                        </a>
-                        {% else %}
-                        <span class="text-muted">No acceptance letter uploaded</span>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-
-
-
             <!-- ================= REVIEWS + REVIEW FORM ================= -->
             <div class="row g-4 mb-4">
 
@@ -889,6 +926,145 @@
                 {% endif %}
             {% endif %}
 
+    <div class="ad-step__footer">
+        <button type="button" class="btn ad-btn-prev" data-step-go="prev">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>Previous<span class="ad-step__dest">: Budget</span></span>
+        </button>
+        <span class="ad-step__count">Page 3 of 4</span>
+        <button type="button" class="btn btn-primary" data-step-go="next">
+            <span>Next<span class="ad-step__dest">: Contact</span></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+</section>
+
+<!-- ======================= PAGE 4: CONTACT ======================= -->
+<section class="ad-step" id="step-contact" data-step="contact"
+         role="tabpanel" aria-labelledby="tab-contact" tabindex="-1">
+
+            <!-- Applicant contact details -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header py-3"
+                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff;">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="feather-mail me-2" style="color: #ffffff;"></i>Applicant Contact Details
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="ad-flow ad-flow--2">
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Email</label>
+                            <p class="fw-500 text-dark">
+                                {% if application.email %}
+                                <a href="mailto:{{ application.email }}">{{ application.email }}</a>
+                                {% else %}—{% endif %}
+                            </p>
+                        </div>
+                        {% if program == 'RFG' %}
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Preferred Email</label>
+                            <p class="fw-500 text-dark">{{ rfg_detail.correspondence_email|default:"—" }}</p>
+                        </div>
+                        {% endif %}
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Mobile Phone</label>
+                            <p class="fw-500 text-dark">{{ application.mobile_phone|default:"—" }}</p>
+                        </div>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Postal Address</label>
+                            <p class="fw-500 text-dark">{{ application.postal_address|default:"—" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if program != 'RFG' %}
+            <!-- Supervisor Details -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header py-3"
+                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff;">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="feather-users me-2" style="color: #ffffff;"></i>Supervisor's Contact Details
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="ad-flow ad-flow--2">
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Name</label>
+                            <p class="fw-500 text-dark">{{ application.supervisor_name|default:"—" }}</p>
+                        </div>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Designation</label>
+                            <p class="fw-500 text-dark">{{ application.faculty_designation|default:"—" }}</p>
+                        </div>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Email</label>
+                            <p class="fw-500 text-dark">
+                                {% if application.faculty_email %}
+                                <a href="mailto:{{ application.faculty_email }}">{{ application.faculty_email }}</a>
+                                {% else %}—{% endif %}
+                            </p>
+                        </div>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Phone</label>
+                            <p class="fw-500 text-dark">{{ application.faculty_phone|default:"—" }}</p>
+                        </div>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Address</label>
+                            <p class="fw-500 text-dark">{{ application.faculty_address|default:"—" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <!-- RFG: supervisor and the other contacts from the RFG panel -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header py-3"
+                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff;">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="feather-users me-2" style="color: #ffffff;"></i>Supervisor &amp; Other Contacts
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="ad-flow ad-flow--2">
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Supervisor Name</label>
+                            <p class="fw-500 text-dark">{{ application.supervisor_name|default:"—" }}</p>
+                        </div>
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Faculty Contact</label>
+                            <p class="fw-500 text-dark">
+                                {% if rfg_detail.faculty_contact_name %}
+                                {{ rfg_detail.faculty_contact_name }}{% if rfg_detail.faculty_contact_email %} &middot; {{ rfg_detail.faculty_contact_email }}{% endif %}
+                                {% elif rfg_detail.faculty_contact_email %}
+                                {{ rfg_detail.faculty_contact_email }}
+                                {% else %}—{% endif %}
+                            </p>
+                        </div>
+                        {% if rfg_detail.scheme == 'INVITATION' %}
+                        <div class="ad-field">
+                            <label class="text-muted small fw-bold d-block mb-1">Organizer Email</label>
+                            <p class="fw-500 text-dark">{{ rfg_detail.organizer_email|default:"—" }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+    <div class="ad-step__footer">
+        <button type="button" class="btn ad-btn-prev" data-step-go="prev">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>Previous<span class="ad-step__dest">: Review</span></span>
+        </button>
+        <span class="ad-step__count">Page 4 of 4</span>
+        <span class="ad-step__spacer" aria-hidden="true"></span>
+    </div>
+</section>
+
+</div>{# /ad-details #}
+
         </div>
     </div>
 </div>
@@ -948,6 +1124,307 @@
     .btn-success:hover {
         background: linear-gradient(135deg, #36d06d 0%, #30c4c0 100%);
     }
+
+    /* ===== Label / value fields =====
+       Each card lists its fields in reading order in one .ad-flow box. They
+       fill the first column from the top down, then the next column, like a
+       newspaper:
+         - every column holds ceil(fields / columns) fields, so the earlier
+           columns are the full ones and only the last column can be shorter;
+         - no field has empty space above it, and a field is never split
+           between two columns.
+       On a phone the fields form one column, in the same order. */
+    .ad-flow {
+        column-gap: 1.5rem;
+        margin-bottom: -1.25rem;   /* takes back the last field's gap */
+    }
+
+    .ad-flow > .ad-field {
+        break-inside: avoid;
+        padding-bottom: 1.25rem;   /* the gap below every field */
+    }
+
+    .ad-field > p {
+        margin-bottom: 0;
+        overflow-wrap: break-word;
+    }
+
+    @media (min-width: 768px) {
+        .ad-flow--2 {
+            column-count: 2;
+        }
+
+        .ad-flow--3 {
+            column-count: 3;
+        }
+
+        /* Start each column at the right field. The first field's position
+           from the end gives the number of fields (n); a new column starts
+           after every R fields, where R = ceil(n / columns). Written out for
+           up to 12 fields (the largest card has 9); with more, the browser
+           would balance the columns itself. */
+        .ad-flow--2 > :first-child:nth-last-child(2) ~ :nth-child(2),
+        .ad-flow--2 > :first-child:nth-last-child(n+3):nth-last-child(-n+4) ~ :nth-child(3),
+        .ad-flow--2 > :first-child:nth-last-child(n+5):nth-last-child(-n+6) ~ :nth-child(4),
+        .ad-flow--2 > :first-child:nth-last-child(n+7):nth-last-child(-n+8) ~ :nth-child(5),
+        .ad-flow--2 > :first-child:nth-last-child(n+9):nth-last-child(-n+10) ~ :nth-child(6),
+        .ad-flow--2 > :first-child:nth-last-child(n+11):nth-last-child(-n+12) ~ :nth-child(7),
+        .ad-flow--3 > :first-child:nth-last-child(-n+3) ~ *,
+        .ad-flow--3 > :first-child:nth-last-child(n+4):nth-last-child(-n+6) ~ :nth-child(2n+3),
+        .ad-flow--3 > :first-child:nth-last-child(n+7):nth-last-child(-n+9) ~ :nth-child(3n+4),
+        .ad-flow--3 > :first-child:nth-last-child(n+10):nth-last-child(-n+12) ~ :nth-child(4n+5) {
+            break-before: column;
+        }
+
+        /* Four fields in a three-column card fill two columns (2 + 2) of the
+           same width as everywhere else; otherwise the browser would spread
+           them 2 + 1 + 1 to use the empty third column. */
+        .ad-flow--3:has(> :nth-child(4):last-child) {
+            column-count: 2;
+            max-width: calc((100% - 3rem) * 2 / 3 + 1.5rem);
+        }
+    }
+
+    /* Budget mixes large amounts with normal text and badges. Every value is
+       at least one amount-line tall, so fields side by side stay level. */
+    .ad-flow--level > .ad-field > p {
+        min-height: 2rem;
+    }
+
+    /* Paper Information keeps a Bootstrap row (title over two columns, type in
+       the third); same spacing as the columns above. */
+    .ad-fields {
+        row-gap: 1.25rem;
+    }
+
+    .ad-fields > [class*="col"] {
+        margin-bottom: 0 !important;
+    }
+
+    .ad-fields > [class*="col"] > p {
+        margin-bottom: 0;
+    }
+
+    .ad-after,
+    .ad-flow + .border-top {
+        margin-top: 1.25rem !important;
+    }
+
+    #budgetEditForm > hr {
+        margin-top: 1.25rem !important;
+    }
+
+    /* ===== Application summary ===== */
+    .ad-summary__who {
+        min-width: 0;
+    }
+
+    .ad-summary__name {
+        font-size: 1.2rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: #2c3e50;
+    }
+
+    .ad-summary__inst {
+        display: block;
+        margin-top: 0.15rem;
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+
+    /* ===== Page navigation (stepper) ===== */
+    .ad-stepper {
+        container-type: inline-size;
+    }
+
+    .ad-stepper.card:hover {
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+    }
+
+    .ad-stepper .card-body {
+        padding: 0.6rem;
+    }
+
+    .ad-stepper__list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .ad-stepper__btn {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        width: 100%;
+        height: 100%;
+        padding: 0.65rem 0.8rem;
+        border: 1px solid transparent;
+        border-radius: 0.6rem;
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ad-stepper__btn:hover {
+        background: #f6f7fe;
+    }
+
+    .ad-stepper__btn:focus-visible {
+        outline: 2px solid #667eea;
+        outline-offset: 2px;
+    }
+
+    .ad-stepper__num {
+        flex: 0 0 2rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border: 1px solid #dde1f7;
+        border-radius: 50%;
+        background: #eef0fc;
+        color: #5a67d8;
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    .ad-stepper__text {
+        min-width: 0;
+    }
+
+    .ad-stepper__label {
+        display: block;
+        font-size: 0.92rem;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #2c3e50;
+    }
+
+    .ad-stepper__hint {
+        display: block;
+        overflow: hidden;
+        font-size: 0.76rem;
+        line-height: 1.3;
+        color: #6c757d;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .ad-stepper__btn.is-active {
+        border-color: rgba(102, 126, 234, 0.35);
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.09) 0%, rgba(118, 75, 162, 0.09) 100%);
+    }
+
+    .ad-stepper__btn.is-active .ad-stepper__num {
+        border-color: transparent;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+        box-shadow: 0 3px 8px rgba(102, 126, 234, 0.35);
+    }
+
+    .ad-stepper__btn.is-active .ad-stepper__label {
+        color: #4c51bf;
+    }
+
+    @container (max-width: 760px) {
+        .ad-stepper__hint {
+            display: none;
+        }
+    }
+
+    @container (max-width: 480px) {
+        .ad-stepper__list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    /* ===== Pages ===== */
+    .ad-step:focus {
+        outline: none;
+    }
+
+    .ad-details.js-steps .ad-step:not(.is-active) {
+        display: none;
+    }
+
+    .ad-details:not(.js-steps) .ad-stepper,
+    .ad-details:not(.js-steps) .ad-step__footer {
+        display: none;
+    }
+
+    .ad-step__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+        padding: 0.9rem 1.1rem;
+        border-radius: 0.75rem;
+        background: #fff;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+
+    .ad-step__count {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #6c757d;
+        white-space: nowrap;
+    }
+
+    .ad-step__footer .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        min-width: 8.5rem;
+    }
+
+    .ad-step__spacer {
+        min-width: 8.5rem;
+    }
+
+    .ad-btn-prev {
+        border: 1px solid #d5dbf3;
+        background: #fff;
+        color: #4c51bf;
+    }
+
+    .ad-btn-prev:hover,
+    .ad-btn-prev:focus {
+        border-color: #b8c1ee;
+        background: #f6f7fe;
+        color: #434190;
+    }
+
+    @media (max-width: 575.98px) {
+        .ad-step__dest {
+            display: none;
+        }
+
+        .ad-step__footer .btn,
+        .ad-step__spacer {
+            min-width: 0;
+        }
+    }
+
+    /* Printing gives the whole application, not just the open page. */
+    @media print {
+        .ad-details .ad-step,
+        .ad-details .ad-step[hidden] {
+            display: block !important;
+        }
+
+        .ad-stepper,
+        .ad-step__footer {
+            display: none !important;
+        }
+    }
 </style>
 
 
@@ -956,10 +1433,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const statusSelect = document.getElementById('decisionStatus');
     const amountInput = document.getElementById('approvedSupportAmount');
     const amountHelp = document.getElementById('approvedSupportAmountHelp');
-    
+
     if (statusSelect && amountInput) {
         let storedAmount = amountInput.value;
-        
+
         statusSelect.addEventListener('change', function() {
             if (this.value !== 'Approved') {
                 if (amountInput.value) {
@@ -981,7 +1458,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
         });
-        
+
         const form = statusSelect.closest('form');
         const reqBudget = parseFloat("{{ application.travel_budget|default:'0' }}");
         if (form) {
@@ -1062,6 +1539,147 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+</script>
+
+<script>
+/* Page navigation for the application details. Runs straight after the markup
+   (not on DOMContentLoaded) so the right page is shown before first paint. */
+(function () {
+    var root = document.getElementById('adDetails');
+    if (!root) {
+        return;
+    }
+
+    var panels = Array.prototype.slice.call(root.querySelectorAll('.ad-step'));
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.ad-stepper__btn'));
+    var names = panels.map(function (panel) { return panel.getAttribute('data-step'); });
+    var storageKey = 'acmDetailsPage:' + (root.getAttribute('data-app-key') || '');
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var current = 0;
+
+    function headerOffset() {
+        var header = document.querySelector('.nxl-header');
+        if (header && window.getComputedStyle(header).position === 'fixed') {
+            return header.offsetHeight;
+        }
+        return 0;
+    }
+
+    // Bring the page navigation back into view when it has scrolled away,
+    // e.g. after pressing Next at the bottom of a long page.
+    function bringNavIntoView() {
+        var nav = root.querySelector('.ad-stepper');
+        if (!nav) {
+            return;
+        }
+        var top = nav.getBoundingClientRect().top + window.pageYOffset - headerOffset() - 16;
+        if (window.pageYOffset > top) {
+            window.scrollTo({ top: Math.max(top, 0), behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+    }
+
+    function show(index, options) {
+        options = options || {};
+        if (index < 0 || index >= panels.length) {
+            return;
+        }
+        current = index;
+
+        panels.forEach(function (panel, i) {
+            var active = (i === index);
+            panel.classList.toggle('is-active', active);
+            panel.hidden = !active;
+        });
+        tabs.forEach(function (tab, i) {
+            var active = (i === index);
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            tab.tabIndex = active ? 0 : -1;
+        });
+
+        if (options.updateHash && window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', '#' + names[index]);
+        }
+        if (options.scroll) {
+            bringNavIntoView();
+        }
+        if (options.focusPanel) {
+            try {
+                panels[index].focus({ preventScroll: true });
+            } catch (e) {
+                panels[index].focus();
+            }
+        }
+    }
+
+    tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () {
+            show(i, { updateHash: true, scroll: true });
+        });
+        tab.addEventListener('keydown', function (event) {
+            var next = null;
+            if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+                next = (i + 1) % tabs.length;
+            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+                next = (i - 1 + tabs.length) % tabs.length;
+            } else if (event.key === 'Home') {
+                next = 0;
+            } else if (event.key === 'End') {
+                next = tabs.length - 1;
+            }
+            if (next !== null) {
+                event.preventDefault();
+                show(next, { updateHash: true });
+                tabs[next].focus();
+            }
+        });
+    });
+
+    // Previous / Next buttons at the bottom of each page.
+    root.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-step-go]');
+        if (!button) {
+            return;
+        }
+        var step = button.getAttribute('data-step-go') === 'prev' ? -1 : 1;
+        show(current + step, { updateHash: true, scroll: true, focusPanel: true });
+    });
+
+    // Every form on this page (review, recommendation, budget edit, notify ...)
+    // posts and redirects back here. Remember the open page so the user comes
+    // back to it rather than to page 1.
+    document.addEventListener('submit', function (event) {
+        if (event.defaultPrevented) {
+            return;
+        }
+        try {
+            sessionStorage.setItem(storageKey, JSON.stringify({ page: names[current], at: Date.now() }));
+        } catch (e) {
+            /* Storage unavailable: the user simply lands on page 1. */
+        }
+    });
+
+    window.addEventListener('hashchange', function () {
+        var i = names.indexOf(window.location.hash.replace('#', ''));
+        if (i !== -1 && i !== current) {
+            show(i);
+        }
+    });
+
+    // Opening page: an explicit #page in the URL, else the page a form was
+    // just submitted from, else page 1.
+    var initial = names.indexOf(window.location.hash.replace('#', ''));
+    try {
+        var saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+        sessionStorage.removeItem(storageKey);
+        if (initial === -1 && saved && (Date.now() - saved.at) < 120000) {
+            initial = names.indexOf(saved.page);
+        }
+    } catch (e) {
+        /* Ignore unreadable storage. */
+    }
+    show(initial === -1 ? 0 : initial, { updateHash: initial > 0 });
+})();
 </script>
 
 {% endblock %}
