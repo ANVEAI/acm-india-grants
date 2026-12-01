@@ -60,6 +60,22 @@
     padding: 0.45rem 0.75rem;
 }
 
+/* Column widths. The theme sets white-space: nowrap on every table cell, so a
+   long conference name stretched its column and pushed Actions off-screen.
+   Badge and button columns take only the width they need; the text columns
+   share the rest, end in "..." when too long and show the full text on hover. */
+.table .col-fit { width: 1%; white-space: nowrap; }
+.table .col-clip--name { width: 18%; }
+.table .col-clip--paper { width: 22%; }
+.table .col-clip--conf { width: 34%; }
+.table .col-clip--reason { width: 26%; }
+.table-responsive .table tr td.col-clip {
+    max-width: 0;
+    min-width: 5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 /* DataTables tweaks */
 .dataTables_wrapper .dataTables_filter input {
     border-radius: 0.5rem;
@@ -290,7 +306,7 @@
 <table class="table table-hover" id="submittedTable">
 <thead>
 <tr>
-<th>Tracking</th>{% if show_program_column %}<th>Type</th>{% endif %}<th>Applicant</th><th>Paper</th><th>Conference</th><th>Status</th><th class="text-center">Actions</th>
+<th class="col-fit">Tracking</th>{% if show_program_column %}<th class="col-fit">Type</th>{% endif %}<th class="col-clip--name">Applicant</th><th class="col-clip--paper">Paper</th><th class="col-clip--conf">Conference</th><th class="col-fit">Status</th><th class="col-fit text-center">Actions</th>
 </tr>
 </thead>
 <tbody>
@@ -299,9 +315,9 @@
 <tr>
 <td><span class="badge bg-secondary">{{ app.tracking_code }}</span></td>
 {% if show_program_column %}<td><span class="badge {% if app.program == "RFG" %}bg-dark{% else %}bg-primary{% endif %}">{{ app.program_label }}</span></td>{% endif %}
-<td>{{ app.applicant_name }}</td>
-<td>{{ app.paper_title|truncatewords:4 }}</td>
-<td>{{ app.conference_name }}</td>
+<td class="col-clip" title="{{ app.applicant_name }}">{{ app.applicant_name }}</td>
+<td class="col-clip" title="{{ app.paper_title }}">{{ app.paper_title|truncatewords:4 }}</td>
+<td class="col-clip" title="{{ app.conference_name }}">{{ app.conference_name }}</td>
 <td><span class="badge bg-secondary">Drafted</span></td>
 <td class="text-center">
     <a href="{% url 'application_details' app.id %}" class="btn btn-sm btn-primary w-100">Details</a>
@@ -325,7 +341,7 @@
 <table class="table table-hover" id="underReviewTable">
 <thead>
 <tr>
-<th>Tracking</th>{% if show_program_column %}<th>Type</th>{% endif %}<th>Applicant</th><th>Paper</th><th>Conference</th><th>Status</th><th class="text-center">Actions</th>
+<th class="col-fit">Tracking</th>{% if show_program_column %}<th class="col-fit">Type</th>{% endif %}<th class="col-clip--name">Applicant</th><th class="col-clip--paper">Paper</th><th class="col-clip--conf">Conference</th><th class="col-fit">Status</th><th class="col-fit text-center">Actions</th>
 </tr>
 </thead>
 <tbody>
@@ -334,9 +350,9 @@
 <tr>
 <td><span class="badge bg-warning text-dark">{{ app.tracking_code }}</span></td>
 {% if show_program_column %}<td><span class="badge {% if app.program == "RFG" %}bg-dark{% else %}bg-primary{% endif %}">{{ app.program_label }}</span></td>{% endif %}
-<td>{{ app.applicant_name }}</td>
-<td>{{ app.paper_title|truncatewords:4 }}</td>
-<td>{{ app.conference_name }}</td>
+<td class="col-clip" title="{{ app.applicant_name }}">{{ app.applicant_name }}</td>
+<td class="col-clip" title="{{ app.paper_title }}">{{ app.paper_title|truncatewords:4 }}</td>
+<td class="col-clip" title="{{ app.conference_name }}">{{ app.conference_name }}</td>
 <td><span class="badge bg-warning text-dark">Pending</span></td>
 <td class="text-center">
     <a href="{% url 'application_details' app.id %}" class="btn btn-sm btn-primary w-100">Details</a>
@@ -360,7 +376,7 @@
 <table class="table table-hover" id="acceptedTable">
 <thead>
 <tr>
-<th>Tracking</th>{% if show_program_column %}<th>Type</th>{% endif %}<th>Applicant</th><th>Paper</th><th>Conference</th><th>Status</th><th class="text-center">Details</th>
+<th class="col-fit">Tracking</th>{% if show_program_column %}<th class="col-fit">Type</th>{% endif %}<th class="col-clip--name">Applicant</th><th class="col-clip--paper">Paper</th><th class="col-clip--conf">Conference</th><th class="col-fit">Status</th><th class="col-fit text-center">Details</th>
 </tr>
 </thead>
 <tbody>
@@ -369,9 +385,9 @@
 <tr>
 <td><span class="badge bg-success">{{ app.tracking_code }}</span></td>
 {% if show_program_column %}<td><span class="badge {% if app.program == "RFG" %}bg-dark{% else %}bg-primary{% endif %}">{{ app.program_label }}</span></td>{% endif %}
-<td>{{ app.applicant_name }}</td>
-<td>{{ app.paper_title|truncatewords:4 }}</td>
-<td>{{ app.conference_name }}</td>
+<td class="col-clip" title="{{ app.applicant_name }}">{{ app.applicant_name }}</td>
+<td class="col-clip" title="{{ app.paper_title }}">{{ app.paper_title|truncatewords:4 }}</td>
+<td class="col-clip" title="{{ app.conference_name }}">{{ app.conference_name }}</td>
 <td><span class="badge bg-success">Approved</span></td>
 <td class="text-center">
 <a href="{% url 'application_details' app.id %}" class="btn btn-sm btn-primary">Details</a>
@@ -392,7 +408,7 @@
 <table class="table table-hover" id="rejectedTable">
 <thead>
 <tr>
-<th>Tracking</th>{% if show_program_column %}<th>Type</th>{% endif %}<th>Applicant</th><th>Paper</th><th>Conference</th><th>Reason</th><th class="text-center">Details</th>
+<th class="col-fit">Tracking</th>{% if show_program_column %}<th class="col-fit">Type</th>{% endif %}<th class="col-clip--name">Applicant</th><th class="col-clip--paper">Paper</th><th class="col-clip--conf">Conference</th><th class="col-clip--reason">Reason</th><th class="col-fit text-center">Details</th>
 </tr>
 </thead>
 <tbody>
@@ -401,10 +417,10 @@
 <tr>
 <td><span class="badge bg-danger">{{ app.tracking_code }}</span></td>
 {% if show_program_column %}<td><span class="badge {% if app.program == "RFG" %}bg-dark{% else %}bg-primary{% endif %}">{{ app.program_label }}</span></td>{% endif %}
-<td>{{ app.applicant_name }}</td>
-<td>{{ app.paper_title|truncatewords:4 }}</td>
-<td>{{ app.conference_name }}</td>
-<td>{{ app.rejection_reason|default:"-" }}</td>
+<td class="col-clip" title="{{ app.applicant_name }}">{{ app.applicant_name }}</td>
+<td class="col-clip" title="{{ app.paper_title }}">{{ app.paper_title|truncatewords:4 }}</td>
+<td class="col-clip" title="{{ app.conference_name }}">{{ app.conference_name }}</td>
+<td class="col-clip" title="{{ app.rejection_reason|default:"-" }}">{{ app.rejection_reason|default:"-" }}</td>
 <td class="text-center">
 <a href="{% url 'application_details' app.id %}" class="btn btn-sm btn-primary">Details</a>
 </td>
